@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Peer Leadership & Team Building – Portfolio</title>
+  <meta name="description" content="A clean, single-page portfolio showcasing a Peer Leadership & Team Building project with smooth navigation, dark mode, and printable layout." />
+  <style>
+    :root {
+      --bg: #0f172a;          /* base slate-900 */
+      --card: #111827;       /* slate-900 slightly lighter */
+      --text: #e5e7eb;       /* gray-200 */
+      --muted: #94a3b8;      /* slate-400 */
+      --brand: #22d3ee;      /* cyan-400 */
+      --brand-2: #a78bfa;    /* violet-400 */
+      --ring: rgba(34, 211, 238, .45);
+    }
+
+    /* Light theme will invert palette */
+    .light {
+      --bg: #f8fafc;         /* slate-50 */
+      --card: #ffffff;        /* white */
+      --text: #0f172a;        /* slate-900 */
+      --muted: #475569;       /* slate-600 */
+      --brand: #2563eb;       /* blue-600 */
+      --brand-2: #06b6d4;     /* cyan-500 */
+      --ring: rgba(37, 99, 235, .25);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 600px at 85% -20%, rgba(39, 39, 42, .35), transparent 60%),
+                  radial-gradient(800px 500px at 10% -10%, rgba(34, 211, 238, .10), transparent 60%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* --- Top Nav --- */
+    .nav {
+      position: sticky; top: 0; z-index: 1000;
+      backdrop-filter: saturate(1.2) blur(8px);
+      background: color-mix(in oklab, var(--bg) 70%, transparent);
+      border-bottom: 1px solid color-mix(in oklab, var(--text) 10%, transparent);
+    }
+    .nav-inner { display: flex; align-items: center; gap: 16px; padding: 10px 18px; max-width: 1100px; margin: 0 auto; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.3px; }
+    .brand .dot { width: 10px; height: 10px; border-radius: 999px; background: linear-gradient(135deg, var(--brand), var(--brand-2)); box-shadow: 0 0 0 4px var(--ring); }
+    .nav a { color: var(--muted); text-decoration: none; padding: 8px 10px; border-radius: 10px; font-size: 14px; }
+    .nav a:hover, .nav a.active { color: var(--text); background: color-mix(in oklab, var(--text) 8%, transparent); }
+    .spacer { flex: 1; }
+    .btn { border: 1px solid color-mix(in oklab, var(--text) 12%, transparent); background: linear-gradient(180deg, color-mix(in oklab, var(--card) 70%, transparent), color-mix(in oklab, var(--card) 40%, transparent)); color: var(--text); padding: 8px 12px; border-radius: 999px; cursor: pointer; font-weight:600; }
+    .btn:focus { outline: 3px solid var(--ring); outline-offset: 2px; }
+
+    /* --- Hero --- */
+    .hero { max-width: 1100px; margin: 24px auto 0; padding: 36px 18px 12px; display: grid; grid-template-columns: 1.2fr .8fr; gap: 24px; align-items: center; }
+    .hero h1 { margin: 0 0 10px; font-size: clamp(28px, 5vw, 44px); line-height: 1.15; }
+    .sub { color: var(--muted); margin: 6px 0 18px; }
+    .meta { display:flex; flex-wrap: wrap; gap:10px; }
+    .chip { font-size: 12px; padding: 6px 10px; border-radius: 999px; border: 1px solid color-mix(in oklab, var(--text) 12%, transparent); }
+    .hero-card { border: 1px solid color-mix(in oklab, var(--text) 10%, transparent); background: linear-gradient(180deg, color-mix(in oklab, var(--card) 85%, transparent), color-mix(in oklab, var(--card) 60%, transparent)); border-radius: 18px; padding: 16px; }
+
+    /* --- Sections --- */
+    section { max-width: 1100px; margin: 24px auto; padding: 0 18px; }
+    .cards { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+    .card { grid-column: span 12; border: 1px solid color-mix(in oklab, var(--text) 10%, transparent); background: linear-gradient(180deg, color-mix(in oklab, var(--card) 85%, transparent), color-mix(in oklab, var(--card) 60%, transparent)); border-radius: 18px; padding: 18px; box-shadow: 0 10px 30px rgba(0,0,0,.15); }
+    .card h3 { margin-top: 0; }
+    .card .muted { color: var(--muted); }
+
+    /* Two/Three column helpers */
+    .span-6 { grid-column: span 6; }
+    .span-4 { grid-column: span 4; }
+
+    /* Collapsible details */
+    details { border: 1px dashed color-mix(in oklab, var(--text) 20%, transparent); border-radius: 14px; padding: 10px 12px; background: color-mix(in oklab, var(--card) 50%, transparent); }
+    summary { cursor: pointer; font-weight: 700; }
+
+    /* Footer and print */
+    footer { max-width: 1100px; margin: 32px auto 60px; padding: 0 18px; color: var(--muted); }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; }
+      .span-6, .span-4 { grid-column: span 12; }
+    }
+
+    /* Print styles */
+    @media print {
+      .nav, #toolbar { display: none !important; }
+      body { background: #fff; color: #000; }
+      .card, details { border-color: #bbb !important; background: #fff !important; box-shadow: none !important; }
+      a { color: #000; text-decoration: underline; }
+    }
+  </style>
+</head>
+<body class="light">
+  <nav class="nav" aria-label="Main">
+    <div class="nav-inner">
+      <div class="brand" aria-label="Brand">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Peer Leadership & Team Building</span>
+      </div>
+      <a href="#overview" class="active">Overview</a>
+      <a href="#problem">Problem</a>
+      <a href="#endusers">End Users</a>
+      <a href="#tools">Tools</a>
+      <a href="#design">Portfolio Layout</a>
+      <a href="#features">Features</a>
+      <a href="#results">Results</a>
+      <a href="#conclusion">Conclusion</a>
+      <div class="spacer"></div>
+      <button id="themeToggle" class="btn" title="Toggle light/dark">🌗 Theme</button>
+      <button id="printBtn" class="btn" title="Print / Save as PDF">🖨️ Print</button>
+    </div>
+  </nav>
+
+  <header class="hero" id="overview">
+    <div>
+      <h1>Peer Leadership & Team Building</h1>
+      <p class="sub">A compact, presentation‑ready web portfolio that showcases the project’s purpose, methods, and impact — with smooth navigation, dark mode, and print‑to‑PDF support.</p>
+      <div class="meta">
+        <span class="chip">Category: Soft Skills</span>
+        <span class="chip">Mode: Workshop + Portfolio</span>
+        <span class="chip">Campus Use</span>
+        <span class="chip">Editable Single File</span>
+      </div>
+    </div>
+    <div class="hero-card" role="group" aria-label="Quick facts">
+      <h3 style="margin-top:6px">At a Glance</h3>
+      <ul style="margin:10px 0 0 18px">
+        <li>Improves communication, trust, and shared responsibility.</li>
+        <li>Hands‑on team activities + reflective feedback loops.</li>
+        <li>Outcome: stronger peer leaders and cohesive teams.</li>
+      </ul>
+    </div>
+  </header>
+
+  <section id="problem">
+    <div class="cards">
+      <article class="card">
+        <h3>Problem Statement</h3>
+        <p class="muted">Groups often struggle with miscommunication, conflict, and uneven participation due to limited peer leadership and weak team‑building practices. This affects productivity, learning outcomes, and motivation.</p>
+        <p>The project addresses this by cultivating peer leadership qualities (communication, empathy, role‑modeling) and embedding structured team‑building strategies (clear roles, trust exercises, decision‑making). The goal is to enable empowered leaders and cohesive teams that can achieve shared goals effectively.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="endusers">
+    <div class="cards">
+      <article class="card span-6">
+        <h3>Who Are the End Users?</h3>
+        <ul>
+          <li><strong>Students</strong> – build leadership and teamwork skills.</li>
+          <li><strong>Teachers/Facilitators</strong> – guide peer‑led activities.</li>
+          <li><strong>Institutions</strong> – improve collaboration & outcomes.</li>
+          <li><strong>Clubs & Orgs</strong> – strengthen peer‑led initiatives.</li>
+          <li><strong>Employers</strong> – gain workplace‑ready graduates.</li>
+        </ul>
+      </article>
+
+      <article class="card span-6">
+        <h3>Objectives</h3>
+        <ul>
+          <li>Develop confident peer leaders through practice and feedback.</li>
+          <li>Increase team cohesion, trust, and constructive communication.</li>
+          <li>Reduce conflict via structured resolution techniques.</li>
+          <li>Boost creativity and productivity in group tasks.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="tools">
+    <div class="cards">
+      <article class="card span-6">
+        <h3>Tools & Techniques</h3>
+        <ul>
+          <li><strong>Communication:</strong> discussions, presentations, peer feedback.</li>
+          <li><strong>Collaboration:</strong> Google Workspace, MS Teams, Trello/Slack.</li>
+          <li><strong>Team‑building:</strong> icebreakers, role plays, trust tasks.</li>
+          <li><strong>Leadership:</strong> peer mentoring, role rotation, decisions.</li>
+          <li><strong>Evaluation:</strong> surveys, peer review, reflection journals.</li>
+        </ul>
+      </article>
+      <article class="card span-6">
+        <h3>Activity Timeline</h3>
+        <details open>
+          <summary>Week 1 – Baseline & Goals</summary>
+          <p>Run a baseline survey, set team norms, assign rotating roles.</p>
+        </details>
+        <details>
+          <summary>Week 2 – Communication Labs</summary>
+          <p>Active listening drills, concise updates, feedback circles.</p>
+        </details>
+        <details>
+          <summary>Week 3 – Conflict to Collaboration</summary>
+          <p>Role‑play scenarios, mediation steps, decision frameworks.</p>
+        </details>
+        <details>
+          <summary>Week 4 – Project Sprint & Showcase</summary>
+          <p>Task board execution, reflective journals, demo + review.</p>
+        </details>
+      </article>
+    </div>
+  </section>
+
+  <section id="design">
+    <div class="cards">
+      <article class="card">
+        <h3>Portfolio Design & Layout</h3>
+        <p>This single‑page portfolio uses clear headings, short paragraphs, and supportive visuals. The layout emphasizes readability and consistency, with balanced spacing and accent colors. It’s responsive, keyboard‑accessible, and printable as a one‑click PDF.</p>
+        <ul>
+          <li>Sticky navigation + section anchors</li>
+          <li>Dark/Light theme toggle</li>
+          <li>Collapsible details for compactness</li>
+          <li>Print‑friendly styles for submission</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="cards">
+      <article class="card span-6">
+        <h3>Features & Functionality</h3>
+        <ul>
+          <li>Peer leadership development with rotating roles.</li>
+          <li>Structured team collaboration and shared ownership.</li>
+          <li>Conflict resolution playbooks and checklists.</li>
+          <li>Communication enhancement via regular retrospectives.</li>
+          <li>Motivation through recognition & reflection logs.</li>
+          <li>Built‑in feedback and evaluation touchpoints.</li>
+        </ul>
+      </article>
+      <article class="card span-6">
+        <h3>Sample Task Board (Interactive)</h3>
+        <p class="muted">Add items, drag to reorder, and export as text for your report.</p>
+        <div id="kanban" aria-label="Sample task list" style="display:grid; grid-template-columns:1fr; gap:10px">
+          <div style="display:flex; gap:8px">
+            <input id="newItem" placeholder="Add a task…" class="chip" style="flex:1; background:transparent; color:var(--text); border:1px solid color-mix(in oklab, var(--text) 20%, transparent); padding:8px 12px; border-radius:10px" />
+            <button id="addItem" class="btn">Add</button>
+            <button id="exportItems" class="btn" title="Copy tasks to clipboard">Export</button>
+          </div>
+          <ul id="taskList" style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:8px" aria-live="polite"></ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="results">
+    <div class="cards">
+      <article class="card">
+        <h3>Results (Summary)</h3>
+        <p>The initiative produced visible gains in leadership behaviors (initiative, responsible decision‑making), stronger team cohesion and trust, and higher participation. Communication skills improved through active listening and feedback sessions, while conflicts reduced as teams applied structured resolution steps. Collaborative tasks showed increased creativity and productivity, demonstrating that peer leadership plus deliberate team‑building creates a supportive, result‑oriented culture.</p>
+      </article>
+
+      <article class="card">
+        <h3>Feedback Snapshot</h3>
+        <p class="muted">Use this quick form to collect peer feedback during demos or workshops.</p>
+        <form id="feedbackForm" onsubmit="return false" aria-label="Feedback form" style="display:grid; gap:10px">
+          <label>Participant Name
+            <input name="name" required placeholder="e.g., Kavya V." class="chip" style="width:100%; background:transparent; color:var(--text); border:1px solid color-mix(in oklab, var(--text) 20%, transparent); padding:8px 12px; border-radius:10px" />
+          </label>
+          <label>Rate Team Communication (1–5)
+            <input name="comm" type="number" min="1" max="5" required class="chip" style="width:120px; background:transparent; color:var(--text); border:1px solid color-mix(in oklab, var(--text) 20%, transparent); padding:8px 12px; border-radius:10px" />
+          </label>
+          <label>Comments
+            <textarea name="comments" rows="3" placeholder="What went well? What can improve?" class="chip" style="width:100%; background:transparent; color:var(--text); border:1px solid color-mix(in oklab, var(--text) 20%, transparent); padding:8px 12px; border-radius:10px"></textarea>
+          </label>
+          <div style="display:flex; gap:10px">
+            <button class="btn" id="saveFeedback">Save Entry</button>
+            <button class="btn" id="viewFeedback">View All</button>
+            <button class="btn" id="clearFeedback">Clear</button>
+          </div>
+        </form>
+        <div id="feedbackList" style="margin-top:10px"></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="conclusion">
+    <div class="cards">
+      <article class="card">
+        <h3>Conclusion</h3>
+        <p>Peer Leadership & Team Building equips learners with durable skills for academic and professional success. By combining leadership practice with structured collaboration and reflective evaluation, teams become more aligned, resilient, and innovative. This portfolio offers an adaptable template for campuses and clubs to implement, document, and showcase their outcomes.</p>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    <p>Built as a single‑file HTML/CSS/JS template. Customize section text to match your campus project. © 2025</p>
+  </footer>
+
+  <script>
+    // ----- Active link on scroll -----
+    const navLinks = Array.from(document.querySelectorAll('.nav a'));
+    const sections = navLinks.map(a => document.querySelector(a.getAttribute('href')));
+
+    const activateById = (id) => {
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) activateById(entry.target.id);
+      })
+    }, { threshold: 0.5 });
+
+    sections.forEach(sec => sec && observer.observe(sec));
+
+    // ----- Theme toggle (persist) -----
+    const body = document.body;
+    const toggleBtn = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('pl_theme');
+    if (savedTheme) body.className = savedTheme;
+    toggleBtn.addEventListener('click', () => {
+      body.classList.toggle('light');
+      localStorage.setItem('pl_theme', body.className);
+    });
+
+    // ----- Print -----
+    document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+    // ----- Simple Kanban list (reorderable) -----
+    const list = document.getElementById('taskList');
+    const addBtn = document.getElementById('addItem');
+    const input = document.getElementById('newItem');
+    const exportBtn = document.getElementById('exportItems');
+
+    let dragSrc;
+
+    const makeItem = (text) => {
+      const li = document.createElement('li');
+      li.textContent = text;
+      li.setAttribute('draggable', 'true');
+      li.style.padding = '10px 12px';
+      li.style.border = '1px solid color-mix(in oklab, var(--text) 20%, transparent)';
+      li.style.borderRadius = '12px';
+      li.style.background = 'color-mix(in oklab, var(--card) 65%, transparent)';
+
+      li.addEventListener('dragstart', (e) => { dragSrc = li; li.style.opacity = .6; e.dataTransfer.effectAllowed = 'move'; });
+      li.addEventListener('dragend', () => { li.style.opacity = 1; });
+      li.addEventListener('dragover', (e) => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; });
+      li.addEventListener('drop', (e) => {
+        e.preventDefault();
+        if (dragSrc && dragSrc !== li) {
+          const children = Array.from(list.children);
+          const srcIndex = children.indexOf(dragSrc);
+          const destIndex = children.indexOf(li);
+          if (srcIndex < destIndex) list.insertBefore(dragSrc, li.nextSibling);
+          else list.insertBefore(dragSrc, li);
+          saveTasks();
+        }
+      });
+      return li;
+    };
+
+    const saveTasks = () => {
+      const data = Array.from(list.children).map(li => li.textContent);
+      localStorage.setItem('pl_tasks', JSON.stringify(data));
+    };
+
+    const loadTasks = () => {
+      const data = JSON.parse(localStorage.getItem('pl_tasks') || '[]');
+      data.forEach(t => list.appendChild(makeItem(t)));
+    };
+
+    addBtn.addEventListener('click', () => {
+      const val = input.value.trim();
+      if (!val) return;
+      list.appendChild(makeItem(val));
+      input.value = '';
+      saveTasks();
+      input.focus();
+    });
+
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') addBtn.click(); });
+
+    exportBtn.addEventListener('click', async () => {
+      const data = Array.from(list.children).map((li, i) => `${i+1}. ${li.textContent}`).join('\n');
+      await navigator.clipboard.writeText(data);
+      exportBtn.textContent = 'Copied!';
+      setTimeout(() => exportBtn.textContent = 'Export', 1200);
+    });
+
+    loadTasks();
+
+    // ----- Feedback storage -----
+    const form = document.getElementById('feedbackForm');
+    const saveBtn = document.getElementById('saveFeedback');
+    const viewBtn = document.getElementById('viewFeedback');
+    const clearBtn = document.getElementById('clearFeedback');
+    const listWrap = document.getElementById('feedbackList');
+
+    const renderFeedback = () => {
+      const items = JSON.parse(localStorage.getItem('pl_feedback') || '[]');
+      if (!items.length) { listWrap.innerHTML = '<p class="muted">No feedback saved yet.</p>'; return; }
+      const ul = document.createElement('ul');
+      ul.style.listStyle = 'none'; ul.style.padding = '0'; ul.style.display='grid'; ul.style.gap='10px';
+      items.forEach((it, idx) => {
+        const li = document.createElement('li');
+        li.className = 'chip';
+        li.style.display = 'grid';
+        li.style.gap = '4px';
+        li.innerHTML = `<strong>#${idx+1} ${it.name || 'Anonymous'}</strong> — Comm: ${it.comm}/5<br/><span class="muted">${it.comments || ''}</span>`;
+        ul.appendChild(li);
+      });
+      listWrap.innerHTML = '';
+      listWrap.appendChild(ul);
+    };
+
+    saveBtn.addEventListener('click', () => {
+      const fd = new FormData(form);
+      const item = { name: fd.get('name'), comm: Number(fd.get('comm')), comments: fd.get('comments') };
+      const items = JSON.parse(localStorage.getItem('pl_feedback') || '[]');
+      items.push(item);
+      localStorage.setItem('pl_feedback', JSON.stringify(items));
+      form.reset();
+      renderFeedback();
+    });
+
+    viewBtn.addEventListener('click', renderFeedback);
+
+    clearBtn.addEventListener('click', () => {
+      if (confirm('Clear all saved feedback?')) {
+        localStorage.removeItem('pl_feedback');
+        renderFeedback();
+      }
+    });
+
+    // Accessibility: enable keyboard focus outline on tab only
+    let usingMouse = false;
+    document.addEventListener('mousedown', () => { usingMouse = true; });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Tab') usingMouse = false; });
+  </script>
+</body>
+</html>
